@@ -4,7 +4,7 @@ Pipeline modular en Python para consolidar archivos de ventas (CSV y Excel) con 
 
 ## Arquitectura
 
-
+```text
 etl_reportes/
 ├── config/          # Configuración y rutas base con pathlib
 ├── data/
@@ -19,28 +19,44 @@ etl_reportes/
 ├── main.py          # Orquestador del pipeline
 ├── setup_demo.py    # Generador de datos de prueba
 └── pyproject.toml   # Configuración de pytest y rutas
+```
 
-## Requisitos e instalacion
+## Requisitos e instalación
 
+```powershell
 python -m venv .venv
 .venv\Scripts\activate      # Windows (PowerShell)
 pip install -r requirements.txt
-pip install pytest
+```
 
+## Uso
 
-# Uso
+### Generar datos de prueba
 
-## Generar datos de prueba
-
+```powershell
 python setup_demo.py
+```
 
-## Ejecutar el pipeline
+### Ejecutar el pipeline
 
+```powershell
 python main.py
+```
 
-## Correr Pruebas
+### Correr pruebas
 
+```powershell
 pytest -v
+```
 
-# 
+## Salidas generadas
 
+* `data/output/reporte_maestro.xlsx`: ventas válidas consolidadas y deduplicadas con `archivo_origen`.
+* `data/output/incidencias.csv`: filas rechazadas con detalle del error y trazabilidad del archivo.
+* `data/output/resumen_ejecutivo.txt`: métricas rápidas de la corrida.
+
+## Limitaciones y próximos pasos
+
+* El parseo de fechas y monedas cubre formatos comunes (US/LATAM y `%Y-%m-%d` / `%d/%m/%Y`), pero requiere reglas explícitas si entran divisas múltiples.
+* Pendiente aplicar formato de fecha nativo (`YYYY-MM-DD`) y orden fijo de columnas al exportar el Excel.
+* Falta agregar un flujo CI (GitHub Actions) para ejecutar `pytest` en cada commit.
